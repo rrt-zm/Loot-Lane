@@ -21,7 +21,7 @@ struct Loot_LaneApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            LaunchRouterView()
                 .environment(store)
                 .preferredColorScheme(.dark)
                 .statusBarHidden(true)

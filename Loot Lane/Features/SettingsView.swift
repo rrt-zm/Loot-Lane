@@ -4,6 +4,7 @@ struct SettingsView: View {
     @Environment(GameStore.self) private var store
     let onClose: () -> Void
     @State private var showResetConfirm = false
+    @State private var showingPrivacy = false
 
     var body: some View {
         ScreenScaffold(title: "Settings", glyph: "gearshape.fill", onClose: onClose) {
@@ -28,6 +29,9 @@ struct SettingsView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("This permanently erases souls, unlocks, codex, quests, achievements and stats. This cannot be undone.")
+        }
+        .sheet(isPresented: $showingPrivacy) {
+            PrivacyPolicyView()
         }
     }
 
@@ -91,6 +95,14 @@ struct SettingsView: View {
 
     private var dataSection: some View {
         settingsCard("Data", glyph: "externaldrive.fill") {
+            Button {
+                store.feedback.tap()
+                showingPrivacy = true
+            } label: {
+                actionRow("Privacy Policy", "hand.raised.fill", Theme.palette.torch)
+            }
+            .buttonStyle(.plain)
+            Divider().overlay(Theme.palette.panelEdge)
             Button {
                 store.feedback.tap()
                 store.replayTutorial()
